@@ -4,6 +4,8 @@
 
 ### Turn any vague idea into a build-ready product specification — before a single line of code is written.
 
+<img src="marketing/social-preview.png" alt="Idea Forger AI Skill — 12-phase discovery pipeline" width="100%" />
+
 [![Version](https://img.shields.io/badge/version-1.0.0-00C897?style=for-the-badge&logo=semver&logoColor=white)](https://github.com/huzaifaa-dev-vibe/IDEA-FORGER-AI-SKILL/releases/tag/v1.0.0)
 [![License: MIT](https://img.shields.io/badge/License-MIT-6C5CE7?style=for-the-badge&logo=opensourceinitiative&logoColor=white)](LICENSE)
 [![Markdown](https://img.shields.io/badge/100%25-Markdown-083CA1?style=for-the-badge&logo=markdown&logoColor=white)](https://www.markdownguide.org/)
