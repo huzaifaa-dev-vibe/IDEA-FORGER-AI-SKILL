@@ -1,0 +1,28 @@
+# Idea Forger — .gitignore
+
+# Pipeline output (generated per-project, not committed)
+.idea-architect/
+.spec.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+.cache/
+
+# Archive directories (old pipeline runs)
+.idea-architect.output.archive/

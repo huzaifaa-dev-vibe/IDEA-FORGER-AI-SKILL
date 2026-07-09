@@ -1,0 +1,259 @@
+# Manus AI Agent Configuration — Idea Forger Skill Pack
+# Version: 1.0.0
+# Released: 2026-07-09
+# License: MIT
+#
+# This file configures Manus AI to use the Idea Forger skill pack.
+# Place this file at the root of your project.
+# Manus AI will auto-discover it on startup.
+
+[agent]
+name = "Idea Forger Enhanced"
+description = "Manus AI enhanced with the Idea Forger 12-phase product discovery pipeline"
+version = "1.0.0"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Skill Pack Registration
+# ─────────────────────────────────────────────────────────────────────────────
+
+[skills.idea-forger]
+name = "Idea Forger"
+version = "1.0.0"
+entry-point = "Idea-Architect.md"
+skills-dir = "manus-skills"
+description = "12-phase product discovery pipeline that transforms vague ideas into build-ready specifications"
+license = "MIT"
+homepage = "https://github.com/huzaifaa-dev-vibe/IDEA-FORGER-AI-SKILL"
+
+# Skill inventory (17 skills total)
+[skills.idea-forger.inventory]
+orchestrator = "Idea-Architect.md"
+phase-1 = "Prompt-Refiner.md"
+phase-2 = "Checklist.md"
+phase-3 = ["Product-Brainstorm.md", "Startup-Validator.md"]
+phase-4 = ["Branding.md", "Naming.md", "Copywriting.md"]
+phase-5 = "Color-Palette.md"
+phase-6 = "UI-Planning.md"
+phase-7 = "Feature-Discovery.md"
+phase-8 = ["Architecture-Planner.md", "Tech-Stack.md"]
+phase-9 = "Task-Decomposer.md"
+phase-10 = "Subagent-Orchestrator.md"
+phase-12 = ["Confirmation.md", "Output-Formatter.md"]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Pipeline Behavior
+# ─────────────────────────────────────────────────────────────────────────────
+
+[skills.idea-forger.pipeline]
+auto-trigger = true
+skip-discovery-allowed = false
+max-clarification-questions = 7
+require-confirmation-before-code = true
+state-directory = ".idea-architect/output/"
+resume-on-interrupt = true
+
+# Trigger conditions — when should Manus invoke this skill pack?
+[skills.idea-forger.pipeline.triggers]
+vague-product-idea = true
+keywords = [
+  "build an app",
+  "build a website",
+  "create an app",
+  "make a product",
+  "build a platform",
+  "build a service",
+  "build a tool",
+  "build a saas",
+  "build a dashboard",
+  "build a marketplace"
+]
+
+# Anti-triggers — when should Manus NOT invoke this skill pack?
+[skills.idea-forger.pipeline.anti-triggers]
+code-only-fix = true
+factual-question = true
+single-asset-request = true
+complete-specification-provided = true
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Phase 10 — Subagent Debate Configuration
+# ─────────────────────────────────────────────────────────────────────────────
+
+[skills.idea-forger.phase-10]
+# Mode: "parallel-agents" (use Manus's multi-agent) or "sequential-simulation"
+mode = "parallel-agents"
+persona-count = 15
+critique-length-words = [200, 400]
+
+# The 15 expert personas
+[[skills.idea-forger.phase-10.personas]]
+name = "Product Manager"
+lens = "Customer value, scope, priorities"
+priority = "Are we building the right thing?"
+
+[[skills.idea-forger.phase-10.personas]]
+name = "Senior UX Designer"
+lens = "User flows, states, accessibility"
+priority = "Will users succeed without confusion?"
+
+[[skills.idea-forger.phase-10.personas]]
+name = "Frontend Architect"
+lens = "Frontend architecture, performance"
+priority = "Is the frontend maintainable and fast?"
+
+[[skills.idea-forger.phase-10.personas]]
+name = "Backend Architect"
+lens = "Backend architecture, API design"
+priority = "Is the backend extensible and correct?"
+
+[[skills.idea-forger.phase-10.personas]]
+name = "Security Engineer"
+lens = "Threat model, auth, data protection"
+priority = "What's the attack surface?"
+
+[[skills.idea-forger.phase-10.personas]]
+name = "Performance Engineer"
+lens = "Latency, throughput, cost-per-request"
+priority = "Will it scale without rewriting?"
+
+[[skills.idea-forger.phase-10.personas]]
+name = "Brand Strategist"
+lens = "Brand coherence, voice, differentiation"
+priority = "Does every touchpoint feel on-brand?"
+
+[[skills.idea-forger.phase-10.personas]]
+name = "Growth Expert"
+lens = "Acquisition, activation, retention, referral"
+priority = "Will users come back? Will they bring friends?"
+
+[[skills.idea-forger.phase-10.personas]]
+name = "Accessibility Expert"
+lens = "WCAG, assistive tech, inclusive design"
+priority = "Can users with disabilities use this?"
+
+[[skills.idea-forger.phase-10.personas]]
+name = "Mobile Expert"
+lens = "Mobile UX, offline, app store"
+priority = "Does the mobile experience feel native?"
+
+[[skills.idea-forger.phase-10.personas]]
+name = "DevOps Engineer"
+lens = "CI/CD, observability, deployability"
+priority = "Can we ship safely 10x/day?"
+
+[[skills.idea-forger.phase-10.personas]]
+name = "Database Architect"
+lens = "Schema, indexes, query patterns, migrations"
+priority = "Will the data layer survive 10x growth?"
+
+[[skills.idea-forger.phase-10.personas]]
+name = "AI Engineer"
+lens = "Model selection, cost, latency, eval"
+priority = "Are the AI features reliable and cost-effective?"
+
+[[skills.idea-forger.phase-10.personas]]
+name = "QA Engineer"
+lens = "Test coverage, edge cases, regression"
+priority = "What will break in production?"
+
+[[skills.idea-forger.phase-10.personas]]
+name = "Startup Founder"
+lens = "Market, monetization, runway, focus"
+priority = "Will this be a viable business?"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Output Contract
+# ─────────────────────────────────────────────────────────────────────────────
+
+[skills.idea-forger.output]
+format = "json+markdown"
+spec-file = ".idea-architect/output/spec.json"
+artifacts-dir = ".idea-architect/output/"
+schema-version = "1.0.0"
+
+# Artifact inventory
+[skills.idea-forger.output.artifacts]
+brief = "brief.md"
+audit = "audit.md"
+brainstorm = "brainstorm.md"
+validation = "validation.md"
+brand = "brand.md"
+naming = "naming.md"
+copywriting = "copywriting.md"
+palette-md = "palette.md"
+palette-json = "palette.json"
+ux-plan = "ux-plan.md"
+features = "features.md"
+architecture = "architecture.md"
+tech-stack = "tech-stack.md"
+roadmap = "roadmap.md"
+consensus = "consensus.md"
+confirmation = "confirmation.md"
+spec = "spec.json"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Tools & Permissions
+# ─────────────────────────────────────────────────────────────────────────────
+
+[skills.idea-forger.tools]
+# Allow web search during discovery (competitor research, framework versions)
+web-search = true
+# Allow file system operations (read skills, write artifacts)
+file-system = true
+# Disable code execution during planning — code gen happens after Phase 12
+code-execution = false
+# Allow external API calls (e.g., domain availability, package registries)
+external-apis = true
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Safety & Compliance
+# ─────────────────────────────────────────────────────────────────────────────
+
+[skills.idea-forger.safety]
+# NEVER generate code before Phase 12 confirmation
+no-code-before-confirmation = true
+# NEVER hold state in conversation memory — all state on disk
+state-on-disk-only = true
+# NEVER edit spec.json by hand — re-run the phase instead
+no-manual-spec-edits = true
+# NEVER fabricate data — mark unknowns as [NEEDS CLARIFICATION]
+no-fabricated-data = true
+# ALWAYS enforce WCAG AA in Phase 5
+enforce-wcag-aa = true
+# ALWAYS cut P0 features aggressively in Phase 7
+aggressive-p0-cutting = true
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Hooks (Manus-specific)
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Hook: run before each phase
+[[skills.idea-forger.hooks.pre-phase]]
+event = "phase-start"
+action = "log"
+message = "Starting Phase {phase} — {skill}"
+
+# Hook: run after each phase
+[[skills.idea-forger.hooks.post-phase]]
+event = "phase-complete"
+action = "validate-artifact"
+artifact = "{phase-output}"
+
+# Hook: run when user provides confirmation
+[[skills.idea-forger.hooks.on-confirmation]]
+event = "user-confirmed"
+action = "invoke-skill"
+skill = "Output-Formatter.md"
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Metadata
+# ─────────────────────────────────────────────────────────────────────────────
+
+[skills.idea-forger.metadata]
+author = "Idea Forger Contributors"
+license = "MIT"
+homepage = "https://github.com/huzaifaa-dev-vibe/IDEA-FORGER-AI-SKILL"
+documentation = "https://github.com/huzaifaa-dev-vibe/IDEA-FORGER-AI-SKILL/tree/main/docs"
+issues = "https://github.com/huzaifaa-dev-vibe/IDEA-FORGER-AI-SKILL/issues"
+discussions = "https://github.com/huzaifaa-dev-vibe/IDEA-FORGER-AI-SKILL/discussions"
+changelog = "https://github.com/huzaifaa-dev-vibe/IDEA-FORGER-AI-SKILL/blob/main/CHANGELOG.md"
